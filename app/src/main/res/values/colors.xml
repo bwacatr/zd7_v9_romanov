@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray_50">#FFFAFAFA</color>
+    <color name="gray_100">#FFF5F5F5</color>
+    <color name="gray_200">#FFEEEEEE</color>
+    <color name="gray_300">#FFE0E0E0</color>
+    <color name="gray_400">#FFBDBDBD</color>
+    <color name="gray_500">#FF9E9E9E</color>
+    <color name="gray_600">#FF757575</color>
+    <color name="gray_700">#FF616161</color>
+    <color name="gray_800">#FF424242</color>
+    <color name="gray_900">#FF212121</color>
+    <color name="black">#FF000000</color>
+
+
+    <color name="primary">@color/gray_800</color>
+    <color name="on_primary">@color/white</color>
+    <color name="primary_container">@color/gray_200</color>
+    <color name="on_primary_container">@color/gray_900</color>
+
+    <color name="secondary">@color/gray_600</color>
+    <color name="on_secondary">@color/white</color>
+    <color name="secondary_container">@color/gray_100</color>
+    <color name="on_secondary_container">@color/gray_800</color>
+
+    <color name="background">@color/white</color>
+    <color name="on_background">@color/gray_900</color>
+
+    <color name="surface">@color/gray_50</color>
+    <color name="on_surface">@color/gray_900</color>
+    <color name="surface_variant">@color/gray_200</color>
+    <color name="on_surface_variant">@color/gray_700</color>
+
+    <color name="outline">@color/gray_400</color>
+    <color name="outline_variant">@color/gray_300</color>
+
+    <color name="error">#FFB00020</color>
+    <color name="on_error">@color/white</color>
+
+
+    <color name="budget">#FF2E7D32</color>
+    <color name="on_budget">@color/white</color>
+    <color name="paid">@color/gray_700</color>
+    <color name="on_paid">@color/white</color>
+
+
+    <color name="divider">@color/gray_300</color>
+    <color name="disabled">@color/gray_400</color>
+    <color name="icon_tint">@color/gray_700</color>
+</resources>

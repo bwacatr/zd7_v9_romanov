@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".UniversityDetailsFragment">
+
+    <ImageView
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:src="@drawable/icon"
+        android:layout_centerHorizontal="true"
+        android:id="@+id/detailUniImage"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/editContainer"
+        android:orientation="vertical"
+        android:layout_below="@id/detailUniImage"
+        android:layout_centerHorizontal="true">
+
+        <EditText
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:paddingLeft="15dp"
+            android:id="@+id/detailUniName"
+            android:hint="Введите название университета"
+            android:background="@drawable/edit_background"/>
+
+        <EditText
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:paddingLeft="15dp"
+            android:id="@+id/detailUniCountry"
+            android:hint="Введите страну"
+            android:background="@drawable/edit_background"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

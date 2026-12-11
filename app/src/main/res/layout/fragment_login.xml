@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".LoginFragment">
+
+    <TextView
+        android:layout_marginTop="70dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Геометрический калькулятор"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        android:id="@+id/loginTitle"
+        />
+
+    <ImageView
+        android:layout_width="150dp"
+        android:layout_height="133dp"
+        android:id="@+id/loginImage"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/loginTitle"
+        android:layout_marginTop="42dp"
+        android:src="@drawable/icon"/>
+
+    <EditText
+        android:layout_width="300dp"
+        android:layout_height="50dp"
+        android:layout_below="@id/loginImage"
+        android:id="@+id/loginText"
+        android:layout_centerHorizontal="true"
+        android:background="@drawable/edit_background"
+        android:hint="Введите логин"
+        android:paddingLeft="15dp"
+        android:layout_marginTop="62dp"
+        />
+
+    <EditText
+        android:layout_width="300dp"
+        android:layout_height="50dp"
+        android:layout_below="@id/loginText"
+        android:id="@+id/passwordText"
+        android:layout_centerHorizontal="true"
+        android:background="@drawable/edit_background"
+        android:hint="Введите пароль"
+        android:paddingLeft="15dp"
+        android:layout_marginTop="35dp"
+        android:inputType="textPassword"
+        />
+
+    <Spinner
+        android:layout_width="300dp"
+        android:layout_height="50dp"
+        android:layout_below="@id/passwordText"
+        android:id="@+id/accessSpinner"
+        android:layout_centerHorizontal="true"
+        android:background="@drawable/edit_background"
+        android:hint="Введите пароль"
+        android:paddingLeft="15dp"
+        android:layout_marginTop="35dp"
+        android:inputType="textPassword"
+        />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="330dp"
+        android:layout_height="50dp"
+        android:text="Регистрация"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:background="@drawable/button_bg"
+        android:textAllCaps="false"
+        android:layout_below="@id/accessSpinner"
+        android:id="@+id/registerBtn"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"/>
+
+
+
+</RelativeLayout>
