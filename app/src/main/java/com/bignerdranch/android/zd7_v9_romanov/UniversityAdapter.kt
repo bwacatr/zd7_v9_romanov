@@ -28,6 +28,7 @@ class UniversityAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
+
         holder.name.text = item.name
         holder.country.text = item.country
 
@@ -35,9 +36,9 @@ class UniversityAdapter(
             Picasso.get()
                 .load(item.photoUrl)
                 .centerCrop()
-                .resize(150,150)
+                .resize(150, 150)
                 .placeholder(R.drawable.icon)
-                .error(R.drawable.icon)
+                .error(R.drawable.error)
                 .into(holder.image)
         } else {
             holder.image.setImageResource(R.drawable.icon)

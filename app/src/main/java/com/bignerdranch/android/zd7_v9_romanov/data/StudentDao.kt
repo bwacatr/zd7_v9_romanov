@@ -1,6 +1,7 @@
 package com.bignerdranch.android.zd7_v9_romanov.data
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -27,4 +28,16 @@ interface StudentDao {
 
     @Query("DELETE FROM students")
     suspend fun clear()
+
+    @Query("SELECT * FROM students WHERE universityId = :uniId ORDER BY certificateScore DESC")
+    suspend fun getByUniversity(uniId: Long): List<Student>
+
+    @Query("SELECT COUNT(*) FROM students WHERE universityId = :uniId AND budgetSpecialty = :specialtyName")
+    suspend fun countBudgetOnSpecialty(uniId: Long, specialtyName: String): Int
+
+    @Query("SELECT * FROM students WHERE specialties LIKE '%' || :q || '%'")
+    suspend fun findBySpecialty(q: String): List<Student>
+
+    @Delete
+    suspend fun delete(student: Student)
 }

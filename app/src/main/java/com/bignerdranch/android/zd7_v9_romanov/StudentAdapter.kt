@@ -7,7 +7,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bignerdranch.android.zd7_v9_romanov.data.Student
 
-
 class StudentAdapter(
     private val items: List<Student>,
     private val onClick: (Student) -> Unit
@@ -19,19 +18,21 @@ class StudentAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val v = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_student, parent, false)
+        val v = LayoutInflater.from(parent.context).inflate(R.layout.item_student, parent, false)
         return VH(v)
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val s = items[position]
-
-        var specialtiesText = ""
-        s.specialties.forEach { item -> specialtiesText += item + " " }
+        val specialtiesText = s.specialties.joinToString(" ")
 
         holder.name.text = s.fullName
-        holder.info.text = "Специальности: ${specialtiesText} • Дата рождения: ${s.birthDate} • Балл: ${s.certificateScore}"
+        holder.info.text = holder.itemView.context.getString(
+            R.string.student_info_format,
+            specialtiesText,
+            s.birthDate,
+            s.certificateScore.toString()
+        )
         holder.itemView.setOnClickListener { onClick(s) }
     }
 

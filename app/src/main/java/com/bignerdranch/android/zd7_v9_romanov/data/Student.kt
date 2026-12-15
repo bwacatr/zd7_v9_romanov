@@ -7,9 +7,10 @@ import java.security.Timestamp
 @Entity(tableName = "students")
 data class Student(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val universityId: Long,
     val fullName: String,
     val birthDate: String,
     val certificateScore: Double,
-    val specialties : List<String>,
-    val isBudget : Boolean = false
+    val specialties: List<String>,
+    val budgetSpecialty: String? = null
 )

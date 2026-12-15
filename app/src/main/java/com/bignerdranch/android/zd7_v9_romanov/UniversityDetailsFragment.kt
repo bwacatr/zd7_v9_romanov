@@ -1,59 +1,156 @@
 package com.bignerdranch.android.zd7_v9_romanov
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.*
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.bignerdranch.android.zd7_v9_romanov.data.AppDatabase
+import com.bignerdranch.android.zd7_v9_romanov.data.UniversityItem
+import com.squareup.picasso.Picasso
+import kotlinx.coroutines.launch
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [UniversityDetailsFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class UniversityDetailsFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    private var universityId: Long = 0L
+    private var editAccess: Int = 0
+    private var currentUni: UniversityItem? = null
+    private lateinit var db: AppDatabase
+
+    private lateinit var nameEdit: EditText
+    private lateinit var countryEdit: EditText
+    private lateinit var regionEdit: EditText
+    private lateinit var photoUrlEdit: EditText
+    private lateinit var imageView: ImageView
+
+    companion object {
+        private const val ARG_ID = "id"
+        private const val ARG_ACCESS = "editAccess"
+
+        @JvmStatic
+        fun newInstance(id: Long, editAccess: Int = 0) = UniversityDetailsFragment().apply {
+            arguments = Bundle().apply {
+                putLong(ARG_ID, id)
+                putInt(ARG_ACCESS, editAccess)
+            }
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View? {
-        // Inflate the layout for this fragment
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        universityId = arguments?.getLong(ARG_ID) ?: 0L
+        editAccess = arguments?.getInt(ARG_ACCESS) ?: 0
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_university_details, container, false)
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment UniversityDetailsFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            UniversityDetailsFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        db = AppDatabase.get(requireContext())
+
+        nameEdit = view.findViewById(R.id.detailUniName)
+        countryEdit = view.findViewById(R.id.detailUniCountry)
+        regionEdit = view.findViewById(R.id.detailUniRegion)
+        photoUrlEdit = view.findViewById(R.id.detailUniPhotoUrl)
+        imageView = view.findViewById(R.id.detailUniImage)
+
+        val adminControls = view.findViewById<LinearLayout>(R.id.adminControls)
+        val btnSave = view.findViewById<Button>(R.id.btnSaveUniversity)
+        val btnDelete = view.findViewById<Button>(R.id.btnDeleteUniversity)
+        val btnStudents = view.findViewById<Button>(R.id.btnStudentList)
+        val btnTeachers = view.findViewById<Button>(R.id.btnTeacherList)
+
+        if (editAccess != 2) {
+            adminControls.visibility = View.GONE
+            nameEdit.isEnabled = false
+            countryEdit.isEnabled = false
+            regionEdit.isEnabled = false
+            photoUrlEdit.visibility = View.GONE
+        }
+
+        btnSave.setOnClickListener { saveUniversity() }
+        btnDelete.setOnClickListener { showDeleteDialog() }
+
+        btnStudents.setOnClickListener {
+            val fragment = StudentListFragment.newInstance(universityId)
+            parentFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment).addToBackStack(null).commit()
+        }
+
+        btnTeachers.setOnClickListener {
+            val fragment = TeacherListFragment.newInstance(universityId)
+            parentFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment).addToBackStack(null).commit()
+        }
+
+        loadUniversity()
+    }
+
+    private fun loadUniversity() {
+        lifecycleScope.launch {
+            currentUni = db.universityDao().getById(universityId)
+            currentUni?.let { uni ->
+                nameEdit.setText(uni.name)
+                countryEdit.setText(uni.country)
+                regionEdit.setText(uni.region)
+                photoUrlEdit.setText(uni.photoUrl ?: "")
+
+                if (!uni.photoUrl.isNullOrEmpty()) {
+                    Picasso.get()
+                        .load(uni.photoUrl)
+                        .placeholder(R.drawable.icon)
+                        .error(R.drawable.error)
+                        .into(imageView)
+                }
+                else
+                {
+                    imageView.setImageResource(R.drawable.icon)
                 }
             }
+        }
+    }
+
+    private fun saveUniversity() {
+        val uni = currentUni ?: return
+        val newName = nameEdit.text.toString().trim()
+        val newCountry = countryEdit.text.toString().trim()
+        val newRegion = regionEdit.text.toString().trim()
+        val newPhoto = photoUrlEdit.text.toString().trim().ifEmpty { null }
+
+        if (newName.isEmpty() || newCountry.isEmpty()) {
+            Toast.makeText(requireContext(), getString(R.string.error_fill_name_country), Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        lifecycleScope.launch {
+            val updated = uni.copy(name = newName, country = newCountry, region = newRegion, photoUrl = newPhoto)
+            db.universityDao().update(updated)
+            currentUni = updated
+
+            if (!newPhoto.isNullOrEmpty()) Picasso.get()
+                .load(newPhoto)
+                .placeholder(R.drawable.icon)
+                .error(R.drawable.error)
+                .into(imageView)
+            Toast.makeText(requireContext(), getString(R.string.data_saved), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showDeleteDialog() {
+        AlertDialog.Builder(requireContext())
+            .setTitle(getString(R.string.delete))
+            .setMessage(getString(R.string.delete_university_confirm))
+            .setPositiveButton(getString(R.string.yes)) { _, _ ->
+                lifecycleScope.launch {
+                    db.universityDao().deleteById(universityId)
+                    Toast.makeText(requireContext(), getString(R.string.deleted), Toast.LENGTH_SHORT).show()
+                    parentFragmentManager.popBackStack()
+                }
+            }
+            .setNegativeButton(getString(R.string.no), null)
+            .show()
     }
 }

@@ -1,43 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     tools:context=".UniversityDetailsFragment">
 
-    <ImageView
-        android:layout_width="250dp"
-        android:layout_height="250dp"
-        android:src="@drawable/icon"
-        android:layout_centerHorizontal="true"
-        android:id="@+id/detailUniImage"/>
-
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/editContainer"
         android:orientation="vertical"
-        android:layout_below="@id/detailUniImage"
-        android:layout_centerHorizontal="true">
+        android:padding="16dp"
+        android:gravity="center_horizontal">
+
+        <ImageView
+            android:id="@+id/detailUniImage"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:src="@drawable/icon" />
 
         <EditText
-            android:layout_width="330dp"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
-            android:paddingLeft="15dp"
             android:id="@+id/detailUniName"
-            android:hint="Введите название университета"
-            android:background="@drawable/edit_background"/>
-
-        <EditText
             android:layout_width="330dp"
             android:layout_height="50dp"
             android:layout_marginTop="20dp"
             android:paddingLeft="15dp"
+            android:hint="@string/hint_uni_name"
+            android:background="@drawable/edit_background" />
+
+        <EditText
             android:id="@+id/detailUniCountry"
-            android:hint="Введите страну"
-            android:background="@drawable/edit_background"/>
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:paddingLeft="15dp"
+            android:hint="@string/hint_uni_country"
+            android:background="@drawable/edit_background" />
+
+        <EditText
+            android:id="@+id/detailUniRegion"
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:paddingLeft="15dp"
+            android:hint="@string/hint_uni_region"
+            android:background="@drawable/edit_background" />
+
+        <EditText
+            android:id="@+id/detailUniPhotoUrl"
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:paddingLeft="15dp"
+            android:hint="@string/hint_uni_photo"
+            android:background="@drawable/edit_background" />
+
+        <LinearLayout
+            android:id="@+id/adminControls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="20dp">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSaveUniversity"
+                android:layout_width="330dp"
+                android:layout_height="50dp"
+                android:text="@string/btn_save"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:background="@drawable/button_bg" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnDeleteUniversity"
+                android:layout_width="330dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_delete_uni"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:background="@drawable/button_bg" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnStudentList"
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/btn_student_list"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:background="@drawable/button_bg" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnTeacherList"
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/btn_teacher_list"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:background="@drawable/button_bg" />
 
     </LinearLayout>
-
-</RelativeLayout>
+</ScrollView>

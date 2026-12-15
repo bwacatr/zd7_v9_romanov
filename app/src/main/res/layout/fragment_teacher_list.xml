@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:id="@+id/searchContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <EditText
+            android:id="@+id/searchTeacherEdit"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="@string/hint_search_student"
+            android:background="@drawable/edit_background"
+            android:paddingStart="15dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/searchTeacherBtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/btn_search"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:background="@drawable/button_bg"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/teachersRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/searchContainer"
+        android:layout_above="@id/addTeacherBtn"
+        android:padding="8dp"
+        android:clipToPadding="false" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/addTeacherBtn"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+
+        android:layout_margin="16dp"
+        android:text="@string/btn_add_teacher"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:background="@drawable/button_bg"
+        android:layout_above="@id/bottomNavigationTeachers"/>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationTeachers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu"
+        android:layout_alignParentBottom="true"
+
+        />
+</RelativeLayout>

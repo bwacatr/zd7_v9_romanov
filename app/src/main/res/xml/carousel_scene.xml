@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Transition
+        android:id="@+id/forward"
+        app:constraintSetStart="@id/start"
+        app:constraintSetEnd="@id/next"
+        app:duration="300" />
+
+    <Transition
+        android:id="@+id/backward"
+        app:constraintSetStart="@id/start"
+        app:constraintSetEnd="@id/previous"
+        app:duration="300" />
+
+    <!-- НАЧАЛЬНОЕ СОСТОЯНИЕ (Центр) -->
+    <ConstraintSet android:id="@+id/start">
+        <Constraint android:id="@+id/card1"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/card2"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <Constraint android:id="@+id/card2"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <Constraint android:id="@+id/card3"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toEndOf="@id/card2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+    </ConstraintSet>
+
+    <!-- СОСТОЯНИЕ "ВЛЕВО" (card1 в центре) -->
+    <ConstraintSet android:id="@+id/previous">
+        <Constraint android:id="@+id/card1"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <Constraint android:id="@+id/card2"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toEndOf="@id/card1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <Constraint android:id="@+id/card3"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toEndOf="@id/card2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+    </ConstraintSet>
+
+    <!-- СОСТОЯНИЕ "ВПРАВО" (card3 в центре) -->
+    <ConstraintSet android:id="@+id/next">
+        <Constraint android:id="@+id/card1"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/card2"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <Constraint android:id="@+id/card2"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/card3"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <Constraint android:id="@+id/card3"
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+    </ConstraintSet>
+</MotionScene>

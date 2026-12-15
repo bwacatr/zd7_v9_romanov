@@ -10,13 +10,12 @@
         android:layout_marginTop="70dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Геометрический калькулятор"
+        android:text="@string/login_title"
         android:textColor="@color/white"
         android:textStyle="bold"
         android:textAlignment="center"
         android:textSize="24sp"
-        android:id="@+id/loginTitle"
-        />
+        android:id="@+id/loginTitle" />
 
     <ImageView
         android:layout_width="150dp"
@@ -34,10 +33,9 @@
         android:id="@+id/loginText"
         android:layout_centerHorizontal="true"
         android:background="@drawable/edit_background"
-        android:hint="Введите логин"
+        android:hint="@string/hint_login"
         android:paddingLeft="15dp"
-        android:layout_marginTop="62dp"
-        />
+        android:layout_marginTop="62dp" />
 
     <EditText
         android:layout_width="300dp"
@@ -46,11 +44,10 @@
         android:id="@+id/passwordText"
         android:layout_centerHorizontal="true"
         android:background="@drawable/edit_background"
-        android:hint="Введите пароль"
+        android:hint="@string/hint_password"
         android:paddingLeft="15dp"
         android:layout_marginTop="35dp"
-        android:inputType="textPassword"
-        />
+        android:inputType="textPassword" />
 
     <Spinner
         android:layout_width="300dp"
@@ -59,16 +56,13 @@
         android:id="@+id/accessSpinner"
         android:layout_centerHorizontal="true"
         android:background="@drawable/edit_background"
-        android:hint="Введите пароль"
         android:paddingLeft="15dp"
-        android:layout_marginTop="35dp"
-        android:inputType="textPassword"
-        />
+        android:layout_marginTop="35dp" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:layout_width="330dp"
         android:layout_height="50dp"
-        android:text="Регистрация"
+        android:text="@string/btn_register"
         android:textColor="@color/white"
         android:textSize="24sp"
         android:textStyle="bold"
@@ -78,7 +72,4 @@
         android:id="@+id/registerBtn"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="50dp"/>
-
-
-
 </RelativeLayout>
