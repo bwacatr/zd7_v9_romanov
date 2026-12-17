@@ -84,7 +84,7 @@ class UniversityListFragment : Fragment() {
         // Кнопка обновления
         view.findViewById<Button>(R.id.refreshBtn).setOnClickListener { syncAndReload() }
 
-        // Кнопка поиска (текстовый watcher)
+        // поиск
         searchEdit.addTextChangedListener(object : android.text.TextWatcher {
             override fun afterTextChanged(s: android.text.Editable?) {
                 val q = s.toString().trim()
